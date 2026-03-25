@@ -35,7 +35,7 @@ cfg_if! {
     } else if #[cfg(getrandom_backend = "extern_impl")] {
         pub(crate) mod extern_impl;
         pub use extern_impl::*;
-    } else if #[cfg(all(target_os = "linux", target_env = ""))] {
+    } else if #[cfg(all(any(target_os = "linux", target_os = "runixos"), target_env = ""))] {
         mod linux_raw;
         pub use linux_raw::*;
     } else if #[cfg(target_os = "espidf")] {
@@ -78,7 +78,7 @@ cfg_if! {
         // that precede the version (3.17) in which `getrandom(2)` was added:
         // https://doc.rust-lang.org/stable/rustc/platform-support.html
         all(
-            target_os = "linux",
+            any(target_os = "linux", target_os = "runixos"),
             any(
                 target_arch = "aarch64",
                 target_arch = "arm",
@@ -107,7 +107,7 @@ cfg_if! {
         pub use linux_android_with_fallback::*;
     } else if #[cfg(any(
         target_os = "android",
-        target_os = "linux",
+        any(target_os = "linux", target_os = "runixos"),
         target_os = "dragonfly",
         target_os = "freebsd",
         target_os = "hurd",

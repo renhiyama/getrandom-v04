@@ -78,7 +78,7 @@ fn is_rndr_available() -> bool {
         if #[cfg(feature = "std")] {
             extern crate std;
             RNDR_GOOD.unsync_init(|| std::arch::is_aarch64_feature_detected!("rand"))
-        } else if #[cfg(target_os = "linux")] {
+        } else if #[cfg(any(target_os = "linux", target_os = "runixos"))] {
             /// Check whether FEAT_RNG is available on the system
             ///
             /// Requires the caller either be running in EL1 or be on a system supporting MRS
